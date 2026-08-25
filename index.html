@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Business Reminder Pro</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link rel="stylesheet"
+href="style.css">
+
+</head>
+
+<body>
+
+<div class="telefono">
+
+<!--=========================
+PANTALLA BIENVENIDA
+==========================-->
+
+<section
+id="bienvenida"
+class="pantalla activa">
+
+<div class="logo">
+
+<i class="fa-solid fa-building"></i>
+
+<h1>
+
+Business Reminder Pro
+
+</h1>
+
+<p>
+
+Gestiona tu empresa fácilmente
+
+</p>
+
+</div>
+
+<div class="botonesInicio">
+
+<button
+onclick="abrirRegistro()">
+
+Crear Cuenta
+
+</button>
+
+<button
+class="secundario"
+onclick="abrirLogin()">
+
+Iniciar Sesión
+
+</button>
+
+</div>
+
+</section>
+
+<!--=========================
+REGISTRO
+==========================-->
+
+<section
+id="registro"
+class="pantalla">
+
+<h2>
+
+Crear Cuenta
+
+</h2>
+
+<input
+id="nombre"
+type="text"
+placeholder="Nombre">
+
+<input
+id="apellido"
+type="text"
+placeholder="Apellido">
+
+<input
+id="empresa"
+type="text"
+placeholder="Empresa">
+
+<input
+id="cargo"
+type="text"
+placeholder="Cargo">
+
+<input
+id="telefono"
+type="text"
+placeholder="Teléfono">
+
+<input
+id="correo"
+type="email"
+placeholder="Correo electrónico">
+
+<input
+id="password"
+type="password"
+placeholder="Contraseña">
+
+<input
+id="confirmar"
+type="password"
+placeholder="Confirmar contraseña">
+
+<button
+onclick="crearCuenta()">
+
+Crear Cuenta
+
+</button>
+
+<button
+class="secundario"
+onclick="abrirBienvenida()">
+
+Volver
+
+</button>
+
+</section>
+
+<!--=========================
+LOGIN
+==========================-->
+
+<section
+id="login"
+class="pantalla">
+
+<h2>
+
+Iniciar Sesión
+
+</h2>
+
+<input
+id="correoLogin"
+type="email"
+placeholder="Correo">
+
+<input
+id="passwordLogin"
+type="password"
+placeholder="Contraseña">
+
+<button
+onclick="login()">
+
+Ingresar
+
+</button>
+
+<button
+class="secundario"
+onclick="abrirBienvenida()">
+
+Volver
+
+</button>
+
+</section>
+<!--=========================
+DASHBOARD
+==========================-->
+
+<section
+id="dashboard"
+class="pantalla">
+
+<header class="encabezado">
+
+<div>
+
+<h2>
+
+Panel Principal
+
+</h2>
+
+<p id="saludo">
+
+Bienvenido
+
+</p>
+
+</div>
+
+<button
+class="icono"
+onclick="abrirConfiguracion()">
+
+<i class="fa-solid fa-gear"></i>
+
+</button>
+
+</header>
+
+<div class="estadisticas">
+
+<div class="card">
+
+<h3 id="totalClientes">
+
+0
+
+</h3>
+
+<span>
+
+Clientes
+
+</span>
+
+</div>
+
+<div class="card">
+
+<h3 id="totalReuniones">
+
+0
+
+</h3>
+
+<span>
+
+Reuniones
+
+</span>
+
+</div>
+
+<div class="card">
+
+<h3 id="totalRecordatorios">
+
+0
+
+</h3>
+
+<span>
+
+Recordatorios
+
+</span>
+
+</div>
+
+<div class="card">
+
+<h3 id="totalVentas">
+
+S/.0
+
+</h3>
+
+<span>
+
+Ventas
+
+</span>
+
+</div>
+
+</div>
+
+<h3 class="titulo">
+
+Accesos rápidos
+
+</h3>
+
+<div class="accesos">
+
+<button onclick="abrirClientes()">
+
+<i class="fa-solid fa-users"></i>
+
+Clientes
+
+</button>
+
+<button onclick="abrirAgenda()">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Agenda
+
+</button>
+
+<button onclick="abrirRecordatorios()">
+
+<i class="fa-solid fa-bell"></i>
+
+Recordatorios
+
+</button>
+
+<button onclick="abrirVentas()">
+
+<i class="fa-solid fa-chart-line"></i>
+
+Ventas
+
+</button>
+
+</div>
+
+</section>
+
+<!--=========================
+CLIENTES
+==========================-->
+
+<section
+id="clientes"
+class="pantalla">
+
+<h2>
+
+Clientes
+
+</h2>
+
+<input
+id="nombreCliente"
+placeholder="Nombre del cliente">
+
+<input
+id="empresaCliente"
+placeholder="Empresa">
+
+<input
+id="telefonoCliente"
+placeholder="Teléfono">
+
+<input
+id="correoCliente"
+placeholder="Correo">
+
+<button
+onclick="guardarCliente()">
+
+Guardar Cliente
+
+</button>
+
+<div
+id="listaClientes">
+
+</div>
+
+</section>
+<!--=========================
+AGENDA
+==========================-->
+
+<section
+id="agenda"
+class="pantalla">
+
+<h2>
+
+Agenda
+
+</h2>
+
+<input
+id="tituloReunion"
+placeholder="Título de la reunión">
+
+<input
+id="fechaReunion"
+type="date">
+
+<input
+id="horaReunion"
+type="time">
+
+<textarea
+id="descripcionReunion"
+placeholder="Descripción de la reunión"></textarea>
+
+<button
+onclick="guardarReunion()">
+
+Guardar Reunión
+
+</button>
+
+<div
+id="listaReuniones">
+
+</div>
+
+</section>
+
+<!--=========================
+RECORDATORIOS
+==========================-->
+
+<section
+id="recordatorios"
+class="pantalla">
+
+<h2>
+
+Recordatorios
+
+</h2>
+
+<input
+id="tituloRecordatorio"
+placeholder="Título">
+
+<textarea
+id="descripcionRecordatorio"
+placeholder="Descripción"></textarea>
+
+<input
+id="fechaRecordatorio"
+type="date">
+
+<select
+id="prioridadRecordatorio">
+
+<option value="Alta">
+
+Alta
+
+</option>
+
+<option value="Media">
+
+Media
+
+</option>
+
+<option value="Baja">
+
+Baja
+
+</option>
+
+</select>
+
+<button
+onclick="guardarRecordatorio()">
+
+Guardar Recordatorio
+
+</button>
+
+<div
+id="listaRecordatorios">
+
+</div>
+
+</section>
+
+<!--=========================
+VENTAS
+==========================-->
+
+<section
+id="ventas"
+class="pantalla">
+
+<h2>
+
+Ventas
+
+</h2>
+
+<input
+id="clienteVenta"
+placeholder="Cliente">
+
+<input
+id="productoVenta"
+placeholder="Producto o servicio">
+
+<input
+id="montoVenta"
+type="number"
+placeholder="Monto">
+
+<input
+id="fechaVenta"
+type="date">
+
+<button
+onclick="guardarVenta()">
+
+Registrar Venta
+
+</button>
+
+<div
+id="listaVentas">
+
+</div>
+
+</section>
+<!--=========================
+REPORTES
+==========================-->
+
+<section
+id="reportes"
+class="pantalla">
+
+<h2>
+
+Reportes
+
+</h2>
+
+<div class="card">
+
+<h3>
+
+Resumen General
+
+</h3>
+
+<p>
+
+Aquí se mostrarán las estadísticas de clientes, reuniones, ventas y recordatorios.
+
+</p>
+
+</div>
+
+<div id="graficoVentas" class="card">
+
+<h3>
+
+Gráfico de Ventas
+
+</h3>
+
+<canvas id="canvasVentas"></canvas>
+
+</div>
+
+<div id="graficoClientes" class="card">
+
+<h3>
+
+Gráfico de Clientes
+
+</h3>
+
+<canvas id="canvasClientes"></canvas>
+
+</div>
+
+</section>
+
+<!--=========================
+PERFIL
+==========================-->
+
+<section
+id="perfil"
+class="pantalla">
+
+<h2>
+
+Mi Perfil
+
+</h2>
+
+<div class="perfil">
+
+<img
+id="fotoPerfil"
+src="https://via.placeholder.com/120"
+alt="Foto de Perfil">
+
+<input
+type="file"
+id="subirFoto">
+
+<input
+id="perfilNombre"
+placeholder="Nombre">
+
+<input
+id="perfilApellido"
+placeholder="Apellido">
+
+<input
+id="perfilEmpresa"
+placeholder="Empresa">
+
+<input
+id="perfilCargo"
+placeholder="Cargo">
+
+<input
+id="perfilTelefono"
+placeholder="Teléfono">
+
+<input
+id="perfilCorreo"
+placeholder="Correo">
+
+<button
+onclick="guardarPerfil()">
+
+Guardar Cambios
+
+</button>
+
+</div>
+
+</section>
+
+<!--=========================
+CONFIGURACIÓN
+==========================-->
+
+<section
+id="configuracion"
+class="pantalla">
+
+<h2>
+
+Configuración
+
+</h2>
+
+<button onclick="cambiarModoOscuro()">
+
+🌙 Modo Oscuro
+
+</button>
+
+<button onclick="exportarDatos()">
+
+📤 Exportar Datos
+
+</button>
+
+<button onclick="importarDatos()">
+
+📥 Importar Datos
+
+</button>
+
+<button onclick="cerrarSesion()">
+
+🚪 Cerrar Sesión
+
+</button>
+
+</section>
+
+<!--=========================
+MENÚ INFERIOR
+==========================-->
+
+<nav class="menuInferior">
+
+<button onclick="abrirDashboard()">
+
+<i class="fa-solid fa-house"></i>
+
+<span>Inicio</span>
+
+</button>
+
+<button onclick="abrirClientes()">
+
+<i class="fa-solid fa-users"></i>
+
+<span>Clientes</span>
+
+</button>
+
+<button onclick="abrirAgenda()">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+<span>Agenda</span>
+
+</button>
+
+<button onclick="abrirVentas()">
+
+<i class="fa-solid fa-chart-line"></i>
+
+<span>Ventas</span>
+
+</button>
+
+<button onclick="abrirPerfil()">
+
+<i class="fa-solid fa-user"></i>
+
+<span>Perfil</span>
+
+</button>
+
+</nav>
+
+<script src="script.js"></script>
+
+</body>
+</html>
